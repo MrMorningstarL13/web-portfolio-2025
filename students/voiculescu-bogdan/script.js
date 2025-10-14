@@ -34,7 +34,7 @@ const studentData = {
     },
   ],
   avatar:
-    "https://ui-avatars.com/api/?name=Ion+Popescu&size=200&background=random",
+    "https://ui-avatars.com/api/?name=Bogdan+Voiculescu&size=200&background=random",
 };
 
 function createPersonalPage() {
@@ -60,6 +60,8 @@ function createPersonalPage() {
   // Sectiune Personal Information
 
   const personalInformationSection = document.createElement("section");
+  personalInformationSection.className = "personalInformation";
+
   const {
     firstName: prenume,
     lastName: nume,
@@ -68,19 +70,19 @@ function createPersonalPage() {
     birthDate: dataNastere,
   } = studentData.personalInfo;
 
-  const firstNameParagraph = document.createElement('p');
+  const firstNameParagraph = document.createElement("p");
   firstNameParagraph.textContent = prenume;
 
-  const lastNameParagraph = document.createElement('p');
+  const lastNameParagraph = document.createElement("p");
   lastNameParagraph.textContent = nume;
 
-  const emailParagraph = document.createElement('p');
+  const emailParagraph = document.createElement("p");
   emailParagraph.textContent = email;
 
-  const phoneParagraph = document.createElement('p');
+  const phoneParagraph = document.createElement("p");
   phoneParagraph.textContent = telefon;
 
-  const birthDateParagraph = document.createElement('p');
+  const birthDateParagraph = document.createElement("p");
   birthDateParagraph.textContent = dataNastere;
 
   personalInformationSection.appendChild(firstNameParagraph);
@@ -92,7 +94,119 @@ function createPersonalPage() {
 
   // Sectiune educatie
 
-  
+  const educationSection = document.createElement("section");
+  educationSection.className = "education";
+
+  const university = document.createElement("p");
+  university.textContent = studentData.education.university;
+
+  const faculty = document.createElement("p");
+  faculty.textContent = studentData.education.faculty;
+
+  const year = document.createElement("p");
+  year.textContent = studentData.education.year;
+
+  const group = document.createElement("p");
+  group.textContent = studentData.education.group;
+
+  educationSection.appendChild(university);
+  educationSection.appendChild(faculty);
+  educationSection.appendChild(year);
+  educationSection.appendChild(group);
+  app.appendChild(educationSection);
+
+  // Sectiune skills
+
+  const skillsSection = document.createElement("section");
+  skillsSection.className = "skills";
+
+  const progressHtmlLabel = document.createElement("label");
+  progressHtmlLabel.textContent = studentData.skills[0].name;
+  const progressHtml = document.createElement("progress");
+  progressHtml.id = "progressHtml";
+  progressHtmlLabel.htmlFor = progressHtml.id;
+  progressHtml.value = studentData.skills[0].level;
+  progressHtml.max = 100;
+
+  const progressCssLabel = document.createElement("label");
+  progressCssLabel.textContent = studentData.skills[1].name;
+  const progressCss = document.createElement("progress");
+  progressCss.id = "progressCss";
+  progressCssLabel.htmlFor = progressCss.id;
+  progressCss.value = studentData.skills[1].level;
+  progressCss.max = 100;
+
+  const progressJavascriptLabel = document.createElement("label");
+  progressJavascriptLabel.textContent = studentData.skills[2].name;
+  const progressJavascript = document.createElement("progress");
+  progressJavascript.id = "progressJavascript";
+  progressJavascriptLabel.htmlFor = progressJavascript.id;
+  progressJavascript.value = studentData.skills[2].level;
+  progressJavascript.max = 100;
+
+  const progressPythonLabel = document.createElement("label");
+  progressPythonLabel.textContent = studentData.skills[3].name;
+  const progressPython = document.createElement("progress");
+  progressPython.id = "progressPython";
+  progressPythonLabel.htmlFor = progressPython.id;
+  progressPython.value = studentData.skills[3].level;
+  progressPython.max = 100;
+
+  skillsSection.appendChild(progressHtmlLabel);
+  skillsSection.appendChild(progressHtml);
+  skillsSection.appendChild(progressCssLabel);
+  skillsSection.appendChild(progressCss);
+  skillsSection.appendChild(progressJavascriptLabel);
+  skillsSection.appendChild(progressJavascript);
+  skillsSection.appendChild(progressPythonLabel);
+  skillsSection.appendChild(progressPython);
+  app.appendChild(skillsSection);
+
+  // Sectiune proiecte
+
+  const projectsSection = document.createElement("section");
+  projectsSection.className = "projects";
+
+  studentData.projects.forEach((project) => {
+    const proiect = document.createElement("div");
+    proiect.className = "single-project";
+    proiect.innerHTML = `
+      <p>${project.title}</p>
+      <p>${project.description}</p>
+      <p>${project.technologies}</p>
+      <p>${project.link}</p>
+    `;
+
+    projectsSection.appendChild(proiect);
+  });
+
+  app.appendChild(projectsSection);
+
+  // Footer link-uri sociale
+
+  const footer = document.createElement("footer");
+  footer.className = "footer";
+  footer.classList.add("basic");
+
+  footer.innerHTML = `
+    <a href="https://www.instagram.com/"><img src="https://img.icons8.com/?size=50&id=32292&format=png&color=000000" alt="Instagram" /></a>
+    <a href="https://www.facebook.com/" ><img src="https://img.icons8.com/?size=50&id=118468&format=png&color=000000" alt="Facebook" /></a>
+    <a href="https://www.linkedin.com/" ><img src="https://img.icons8.com/?size=50&id=447&format=png&color=000000" alt="Linkedin" /></a>
+    <a href="https://github.com/" ><img src="https://img.icons8.com/?size=50&id=v551nqGeHhGn&format=png&color=000000" alt="Github" /></a>
+  `;
+
+  app.appendChild(footer);
 }
 
-document.addEventListener("DOMContentLoaded", createPersonalPage);
+document.addEventListener("DOMContentLoaded", () => {
+  createPersonalPage();
+
+  const app = document.getElementById("app");
+  const buton = document.getElementById("salut");
+  const salut = document.createElement("p");
+  salut.textContent = "Salut";
+
+  buton.addEventListener("click", () => {
+    app.appendChild(salut);
+  });
+});
