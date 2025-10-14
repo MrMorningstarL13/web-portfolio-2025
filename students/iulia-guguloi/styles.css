@@ -1,0 +1,24 @@
+.progress-div {
+  width: 100%; 
+  background-color: #ddd; 
+}
+
+.percent-div{
+    text-align: right;
+  padding-top: 10px; 
+  padding-bottom: 10px; 
+  color: white;
+}
+
+/* .html{ 
+    background-color: #04AA6D;
+}
+.css{
+    background-color: #221a86;
+}
+.javascript{
+    background-color: #a5a466;
+}
+.python{
+    background-color: #c29533;
+} */

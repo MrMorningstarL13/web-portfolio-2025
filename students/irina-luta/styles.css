@@ -1,0 +1,12 @@
+.progress-bar-container {
+    width: 100%;
+  background-color: #ddd;
+}
+
+.skill-level {
+  text-align: right;
+  padding-top: 10px; 
+  padding-bottom: 10px;
+  background-color: rgb(111, 15, 201);
+}
+
